@@ -390,7 +390,8 @@ if theme == "Dark":
         """
         <style>
         [data-testid="stSidebar"], [data-testid="collapsedControl"] { display: none; }
-        .block-container { padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1280px; }
+        [data-testid="stHeader"] { background: transparent !important; }
+        .block-container { padding-top: 4rem !important; padding-bottom: 2.5rem; max-width: 1280px; }
         .stApp {
             background: radial-gradient(circle at top right, #172036 0%, #0b1120 55%, #090d16 100%);
             color: #f1f5f9;
@@ -479,11 +480,30 @@ else:
         """
         <style>
         [data-testid="stSidebar"], [data-testid="collapsedControl"] { display: none; }
-        .block-container { padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1280px; }
+        [data-testid="stHeader"] { background: transparent !important; }
+        .block-container { padding-top: 4rem !important; padding-bottom: 2.5rem; max-width: 1280px; }
         .stApp {
-            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
-            color: #0f172a;
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%) !important;
+            color: #0f172a !important;
         }
+        .stApp h1, .stApp h2, .stApp h3, .stApp p, .stApp label,
+        [data-testid="stWidgetLabel"] p, [data-testid="stCaptionContainer"] {
+            color: #0f172a !important;
+        }
+        [data-testid="stSelectbox"] > div > div {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+            border-radius: 10px;
+        }
+        [data-testid="stSelectbox"] svg { fill: #0f172a !important; }
+        [data-testid="stTextInput"] input {
+            background-color: #ffffff !important;
+            color: #0f172a !important;
+            border: 1px solid #cbd5e1 !important;
+        }
+        [data-testid="stFileUploaderDropzone"] * { color: #334155 !important; }
+        .stButton > button[kind="primary"] * { color: #ffffff !important; }
         .nav-brand { display: flex; align-items: center; gap: 0.85rem; padding: 0.25rem 0; }
         .nav-logo {
             font-size: 1.75rem;
