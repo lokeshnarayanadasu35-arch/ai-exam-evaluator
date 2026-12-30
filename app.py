@@ -26,6 +26,7 @@ st.set_page_config(
     page_title="AI Exam Evaluator",
     page_icon="🧠",
     layout="wide",
+    initial_sidebar_state="collapsed",
 )
 
 # ---------------------------------------------------------------------
@@ -334,24 +335,11 @@ def build_reports_zip(batch_results: list) -> bytes:
 
 
 # ---------------------------------------------------------------------
-# Sidebar settings
+# Top Navbar & Theme
 # ---------------------------------------------------------------------
 
-with st.sidebar:
-    st.header("⚙️ Settings")
-    theme = st.selectbox("Appearance", ["Dark", "Light"], index=0)
-
-    language = st.selectbox(
-        "AI response language",
-        [
-            "English", "Hindi", "Telugu", "Marathi", "Tamil",
-            "Kannada", "Bengali", "Gujarati", "Urdu", "Other",
-        ],
-    )
-    if language == "Other":
-        language = st.text_input("Enter language", "English")
-
 model = "gemini-3.5-flash-lite"
+
 
 def _load_api_key() -> str:
     key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -365,14 +353,172 @@ def _load_api_key() -> str:
 
 api_key = _load_api_key()
 
+nav_left, nav_theme, nav_lang = st.columns([3.4, 1.1, 1.5], vertical_alignment="center")
+
+with nav_left:
+    st.markdown(
+        """
+        <div class="nav-brand">
+            <span class="nav-logo">🧠</span>
+            <div>
+                <div class="nav-title">AI-Based Exam Evaluator</div>
+                <div class="nav-subtitle">Analyze question papers, grade handwritten answers, inspect diagrams &amp; export reports</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+with nav_theme:
+    theme = st.selectbox("Appearance", ["Dark", "Light"], index=0)
+
+with nav_lang:
+    language = st.selectbox(
+        "AI response language",
+        [
+            "English", "Hindi", "Telugu", "Marathi", "Tamil",
+            "Kannada", "Bengali", "Gujarati", "Urdu", "Other",
+        ],
+    )
+    if language == "Other":
+        language = st.text_input("Enter language", "English")
+
+st.markdown('<div class="nav-divider"></div>', unsafe_allow_html=True)
+
 if theme == "Dark":
     st.markdown(
         """
         <style>
-        .stApp { background: #10151f; color: #f1f5f9; }
-        [data-testid="stSidebar"] { background: #151d2b; }
+        [data-testid="stSidebar"], [data-testid="collapsedControl"] { display: none; }
+        .block-container { padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1280px; }
+        .stApp {
+            background: radial-gradient(circle at top right, #172036 0%, #0b1120 55%, #090d16 100%);
+            color: #f1f5f9;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 0.85rem; padding: 0.25rem 0; }
+        .nav-logo {
+            font-size: 1.75rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            padding: 0.45rem 0.65rem;
+            border-radius: 12px;
+            line-height: 1;
+            box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25);
+        }
+        .nav-title { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: #f8fafc; }
+        .nav-subtitle { font-size: 0.85rem; color: #94a3b8; margin-top: 0.1rem; }
+        .nav-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(59,130,246,0.45), rgba(148,163,184,0.18), transparent);
+            margin: 0.65rem 0 1.25rem 0;
+        }
+        [data-testid="stSelectbox"] > div > div {
+            background-color: #151e32;
+            border: 1px solid #2a3958;
+            border-radius: 10px;
+        }
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 0.5rem;
+            background: #121a2d;
+            padding: 0.4rem;
+            border-radius: 12px;
+            border: 1px solid #23304c;
+        }
+        .stTabs [data-baseweb="tab"] {
+            border-radius: 8px;
+            padding: 0.55rem 1rem;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+        .stTabs [aria-selected="true"] {
+            background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+        .stButton > button[kind="primary"] {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+        .stButton > button { border-radius: 10px; }
+        [data-testid="stFileUploaderDropzone"] {
+            background: #11192b;
+            border: 1.5px dashed #33476b;
+            border-radius: 12px;
+        }
         [data-testid="stChatMessage"] {
-            border: 1px solid #293548;
+            background: #121a2d;
+            border: 1px solid #263450;
+            border-radius: 12px;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown(
+        """
+        <style>
+        [data-testid="stSidebar"], [data-testid="collapsedControl"] { display: none; }
+        .block-container { padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1280px; }
+        .stApp {
+            background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+            color: #0f172a;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 0.85rem; padding: 0.25rem 0; }
+        .nav-logo {
+            font-size: 1.75rem;
+            background: linear-gradient(135deg, #2563eb, #6366f1);
+            padding: 0.45rem 0.65rem;
+            border-radius: 12px;
+            line-height: 1;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.2);
+        }
+        .nav-title { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: #0f172a; }
+        .nav-subtitle { font-size: 0.85rem; color: #475569; margin-top: 0.1rem; }
+        .nav-divider {
+            height: 1px;
+            background: linear-gradient(90deg, rgba(37,99,235,0.35), rgba(148,163,184,0.3), transparent);
+            margin: 0.65rem 0 1.25rem 0;
+        }
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 0.5rem;
+            background: #ffffff;
+            padding: 0.4rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .stTabs [data-baseweb="tab"] {
+            border-radius: 8px;
+            padding: 0.55rem 1rem;
+            font-weight: 600;
+            color: #475569;
+        }
+        .stTabs [aria-selected="true"] {
+            background: linear-gradient(135deg, #2563eb, #4f46e5) !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+        .stButton > button[kind="primary"] {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+        }
+        .stButton > button { border-radius: 10px; }
+        [data-testid="stFileUploaderDropzone"] {
+            background: #ffffff;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 12px;
+        }
+        [data-testid="stChatMessage"] {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
             border-radius: 12px;
         }
         </style>
@@ -411,14 +557,8 @@ for key, value in defaults.items():
 
 
 # ---------------------------------------------------------------------
-# Header and tabs
+# Tabs
 # ---------------------------------------------------------------------
-
-st.title("🧠 AI-Based Exam Evaluator")
-st.caption(
-    "Analyze question papers, evaluate handwritten answers, inspect diagrams, "
-    "review marks, and assess multiple students."
-)
 
 tab1, tab2, tab3, tab4 = st.tabs([
     "1 · Question paper",
