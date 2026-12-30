@@ -351,11 +351,7 @@ with st.sidebar:
     if language == "Other":
         language = st.text_input("Enter language", "English")
 
-    model = st.text_input(
-        "Gemini model",
-        value="gemini-3.5-flash-lite",
-        help="Use a Gemini model name enabled for your API key.",
-    )
+model = "gemini-3.5-flash-lite"
 
 def _load_api_key() -> str:
     key = os.getenv("GEMINI_API_KEY", "").strip()
