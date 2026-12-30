@@ -1,0 +1,17 @@
+# Secrets & environment variables
+.env
+.streamlit/secrets.toml
+
+# Python virtual environments & cache
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local screenshots, archives, and OS files
+Screenshots/
+*.zip
+desktop.ini
+Thumbs.db
+.DS_Store
