@@ -27,9 +27,9 @@ def _client(api_key):
         raise ValueError("Gemini API key is missing.")
 
     retry_options = types.HttpRetryOptions(
-        attempts=5,
-        initial_delay=2.0,
-        max_delay=30.0,
+        attempts=6,
+        initial_delay=4.0,
+        max_delay=65.0,
         http_status_codes=[
             408, 429, 500, 502, 503, 504
         ]
@@ -110,23 +110,42 @@ def _json_from_text(text):
 # 3. GEMINI JSON GENERATION
 # -----------------------------------------
 
-def _generate_json(client, model, contents):
+def _retry_delay_seconds(error_text, attempt):
+    match = re.search(r"retry in (\d+(?:\.\d+)?)s", error_text, flags=re.IGNORECASE)
+    if match:
+        return min(float(match.group(1)) + 2.0, 65.0)
+    return min(10.0 * (attempt + 1) + random.uniform(0.5, 2.5), 65.0)
 
-    response = client.models.generate_content(
-        model=model,
-        contents=contents,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            temperature=0.1
-        )
-    )
 
-    if not response.text:
-        raise ValueError(
-            "Gemini returned an empty response. Please try again."
-        )
-
-    return _json_from_text(response.text)
+def _generate_json(client, model, contents, attempts=4):
+    for attempt in range(attempts):
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.1
+                )
+            )
+            if not response.text:
+                raise ValueError(
+                    "Gemini returned an empty response. Please try again."
+                )
+            return _json_from_text(response.text)
+        except Exception as e:
+            error = str(e).upper()
+            temporary_errors = (
+                "429",
+                "RESOURCE_EXHAUSTED",
+                "503",
+                "UNAVAILABLE",
+                "504",
+                "DEADLINE_EXCEEDED",
+            )
+            if not any(code in error for code in temporary_errors) or attempt == attempts - 1:
+                raise
+            time.sleep(_retry_delay_seconds(str(e), attempt))
 
 def _generate_with_retry(client, model, contents, attempts=3):
 

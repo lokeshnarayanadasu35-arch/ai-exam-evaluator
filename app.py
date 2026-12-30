@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import fitz
 import json
 import zipfile
@@ -835,6 +836,9 @@ with tab2:
             status = st.empty()
 
             for index, uploaded_file in enumerate(batch_files):
+                if index > 0:
+                    time.sleep(3)
+
                 student_name = os.path.splitext(uploaded_file.name)[0]
                 status.info(
                     f"Evaluating student {index + 1}/{len(batch_files)}: "
