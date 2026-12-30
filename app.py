@@ -357,14 +357,17 @@ with st.sidebar:
         help="Use a Gemini model name enabled for your API key.",
     )
 
-    api_key = st.text_input(
-        "Gemini API key",
-        type="password",
-        value=os.getenv("GEMINI_API_KEY", ""),
-        help="For Streamlit Cloud, add GEMINI_API_KEY in App settings → Secrets.",
-    )
+def _load_api_key() -> str:
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if key:
+        return key
+    try:
+        return str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+    except Exception:
+        return ""
 
-    st.caption("Never share your API key or commit your .env file.")
+
+api_key = _load_api_key()
 
 if theme == "Dark":
     st.markdown(
@@ -385,8 +388,8 @@ if theme == "Dark":
 def require_key():
     if not api_key:
         st.error(
-            "Enter your Gemini API key in the sidebar, or add "
-            "GEMINI_API_KEY to your .env file / Streamlit Secrets."
+            "GEMINI_API_KEY is not configured. Add it to your .env file "
+            "or Streamlit App settings → Secrets."
         )
         st.stop()
 
