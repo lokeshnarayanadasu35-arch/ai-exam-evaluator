@@ -353,7 +353,7 @@ def _load_api_key() -> str:
 
 api_key = _load_api_key()
 
-nav_left, nav_theme, nav_lang = st.columns([3.4, 1.1, 1.5], vertical_alignment="center")
+nav_left, nav_theme, nav_lang = st.columns([3.6, 1.2, 1.4], vertical_alignment="center")
 
 with nav_left:
     st.markdown(
@@ -411,19 +411,36 @@ if theme == "Dark":
             background: linear-gradient(90deg, rgba(59,130,246,0.45), rgba(148,163,184,0.18), transparent);
             margin: 0.65rem 0 1.25rem 0;
         }
+        [data-testid="stHorizontalBlock"]:first-of-type {
+            background: rgba(18, 26, 45, 0.85);
+            border: 1px solid #23304c;
+            border-radius: 14px;
+            padding: 0.75rem 1.1rem;
+            align-items: center;
+        }
+        [data-testid="stHorizontalBlock"]:first-of-type [data-testid="stSelectbox"] {
+            margin-bottom: 0 !important;
+        }
         [data-testid="stSelectbox"] > div > div {
             background-color: #151e32;
             border: 1px solid #2a3958;
             border-radius: 10px;
         }
         .stTabs [data-baseweb="tab-list"] {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
             gap: 0.5rem;
             background: #121a2d;
             padding: 0.4rem;
             border-radius: 12px;
             border: 1px solid #23304c;
+            overflow-x: auto;
         }
         .stTabs [data-baseweb="tab"] {
+            flex: 1 1 0;
+            justify-content: center;
+            white-space: nowrap;
             border-radius: 8px;
             padding: 0.55rem 1rem;
             font-weight: 600;
@@ -483,15 +500,33 @@ else:
             background: linear-gradient(90deg, rgba(37,99,235,0.35), rgba(148,163,184,0.3), transparent);
             margin: 0.65rem 0 1.25rem 0;
         }
+        [data-testid="stHorizontalBlock"]:first-of-type {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 0.75rem 1.1rem;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+        }
+        [data-testid="stHorizontalBlock"]:first-of-type [data-testid="stSelectbox"] {
+            margin-bottom: 0 !important;
+        }
         .stTabs [data-baseweb="tab-list"] {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: space-between;
             gap: 0.5rem;
             background: #ffffff;
             padding: 0.4rem;
             border-radius: 12px;
             border: 1px solid #e2e8f0;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+            overflow-x: auto;
         }
         .stTabs [data-baseweb="tab"] {
+            flex: 1 1 0;
+            justify-content: center;
+            white-space: nowrap;
             border-radius: 8px;
             padding: 0.55rem 1rem;
             font-weight: 600;
